@@ -8,19 +8,27 @@ public class Whileloops {
             i++;
         }
 
-        double growthRate = 0.04; // 4%
-        double population = 800;  // initial population
-        int year = 0;             // present time
+        double growthRate = 0.04;
+        double population = 800;
+        int year = 0;
+        int yearsUntilLimit = yearsUntilPopulationExceeds(population, growthRate, 1200);
 
-        while (population <= 1200) {
-            double tempPopulation = population * (1 + growthRate);
-            population = tempPopulation;
+        while (year < yearsUntilLimit) {
+            population *= 1 + growthRate;
             System.out.println("Year: " + year + " Population: " + population);
             year++;
-
         }
 
         System.out.println("Population first goes over 1200 after " + year + " years");
         System.out.println("Population is: " + population);
+    }
+
+    static int yearsUntilPopulationExceeds(double population, double growthRate, double limit) {
+        int years = 0;
+        while (population <= limit) {
+            population *= 1 + growthRate;
+            years++;
+        }
+        return years;
     }
 }

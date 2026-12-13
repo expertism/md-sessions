@@ -9,21 +9,29 @@ public class ParkingCharges {
 
         try {
             int userInput = Integer.parseInt(userHour);
-            if (userInput > 0 && userInput <= 5) {
-                System.out.println("Cost: £300");
-            } else if (userInput > 5 && userInput <= 10) {
-                System.out.println("Cost: £350");
-            } else if (userInput > 10 && userInput <= 15) {
-                System.out.println("Cost: £500");
-            } else if (userInput > 15 && userInput <= 20) {
-                System.out.println("Cost: £700");
-            } else if (userInput > 20) {
-                System.out.println("Cost: £400");
+            String cost = costForHours(userInput);
+            if (!cost.isEmpty()) {
+                System.out.println(cost);
             }
         } catch (NumberFormatException e) {
             System.out.println("Please enter a valid whole number.");
         }
 
         scanner.close();
+    }
+
+    static String costForHours(int hours) {
+        if (hours > 0 && hours <= 5) {
+            return "Cost: £300";
+        } else if (hours > 5 && hours <= 10) {
+            return "Cost: £350";
+        } else if (hours > 10 && hours <= 15) {
+            return "Cost: £500";
+        } else if (hours > 15 && hours <= 20) {
+            return "Cost: £700";
+        } else if (hours > 20) {
+            return "Cost: £400";
+        }
+        return "";
     }
 }
